@@ -1,8 +1,9 @@
-// swift-tools-version:5.1
+// swift-tools-version:5.3
 import PackageDescription
 
 let package = Package(
     name: "Lightbox",
+    platforms: [.iOS(.v11)],
     products: [
         .library(
             name: "Lightbox",
@@ -15,7 +16,14 @@ let package = Package(
         .target(
             name: "Lightbox",
             dependencies: ["SDWebImage"],
-            path: "Source"
+            path: ".",
+            exclude: [
+              "iOSDemo", "Lightbox", "Images", "Lightbox.xcodeproj", "Lightbox.podspec",
+              "Cartfile", "Cartfile.resolved", "circle.yml",
+              "CONTRIBUTING.md", "LICENSE.md", "README.md"
+            ],
+            sources: ["Source"],
+            resources: [.copy("Resources/Lightbox.bundle")]
             )
     ],
     swiftLanguageVersions: [.v5]
